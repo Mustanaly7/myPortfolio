@@ -8,20 +8,20 @@ import { SectionLabel } from './ui/SectionLabel'
 import { Sparkle } from './ui/Sparkle'
 
 export function Services() {
-  const [open, setOpen] = useState(1)
+  const [open, setOpen] = useState(0)
 
   return (
     <section id="services" className="bg-canvas py-24 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel>What I Do</SectionLabel>
+            <SectionLabel>How I Work as an FDE</SectionLabel>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
-              How I Turn <span className="text-brand">Data into Intelligence</span>
+              From <span className="text-brand">Problem to Production</span>
               <Sparkle />
             </h2>
           </div>
-          <PillButton href="#projects">View Projects</PillButton>
+          <PillButton href="#projects">See Deployments</PillButton>
         </Reveal>
 
         <ul className="space-y-4">

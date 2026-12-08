@@ -47,7 +47,16 @@ function FeaturedProjectCard({ project, index }) {
           ))}
         </div>
         <h3 className="mt-4 text-3xl font-bold text-cream">{project.title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-cream-muted">{project.description}</p>
+        {project.problem && (
+          <p className="mt-3 text-sm leading-relaxed text-cream/90">
+            <span className="mr-2 text-xs font-bold uppercase tracking-[0.14em] text-brand">Problem</span>
+            {project.problem}
+          </p>
+        )}
+        <p className="mt-3 text-sm leading-relaxed text-cream-muted">
+          <span className="mr-2 text-xs font-bold uppercase tracking-[0.14em] text-brand">Solution</span>
+          {project.description}
+        </p>
 
         <div className="mt-6 flex items-end gap-3 border-l-4 border-brand pl-4">
           <span className="font-display text-4xl font-extrabold leading-none text-brand">{project.metric.value}</span>
@@ -106,12 +115,12 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <SectionLabel onDark>Portfolio</SectionLabel>
+            <SectionLabel onDark>Deployments</SectionLabel>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
-              Have a Look at
+              Systems I've Taken
               <Sparkle className="text-cream" />
               <br />
-              My <span className="text-brand">Portfolio</span>
+              to <span className="text-brand">Production</span>
             </h2>
           </div>
           <PillButton href={profile.github} variant="outlineDark">More on GitHub</PillButton>
@@ -124,7 +133,7 @@ export function Projects() {
         </div>
 
         <Reveal className="mb-8 mt-20 flex items-center gap-4">
-          <h3 className="text-2xl font-bold">More Projects</h3>
+          <h3 className="text-2xl font-bold">More Builds</h3>
           <span className="h-px flex-1 bg-cream/10" aria-hidden="true" />
         </Reveal>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
