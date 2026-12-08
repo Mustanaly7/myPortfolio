@@ -11,12 +11,12 @@ export function Services() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section id="services" className="bg-canvas py-24 md:py-28">
+    <section id="services" className="bg-canvas py-16 sm:py-24 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <Reveal className="mb-10 flex flex-wrap sm:mb-12 items-end justify-between gap-6">
           <div>
             <SectionLabel>How I Work as an FDE</SectionLabel>
-            <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
+            <h2 className="mt-4 text-[2rem] font-bold leading-tight min-[375px]:text-4xl sm:text-5xl">
               From <span className="text-brand">Problem to Production</span>
               <Sparkle />
             </h2>

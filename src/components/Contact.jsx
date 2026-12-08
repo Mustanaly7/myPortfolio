@@ -12,12 +12,12 @@ export function Contact() {
   ]
 
   return (
-    <section id="contact" className="bg-canvas py-24 md:py-28">
+    <section id="contact" className="bg-canvas py-16 sm:py-24 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <Reveal className="rounded-3xl border border-line bg-card p-8 sm:p-10">
+          <Reveal className="rounded-3xl border border-line bg-card p-6 sm:p-10">
             <SectionLabel>Contact</SectionLabel>
-            <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
+            <h2 className="mt-4 text-[2rem] font-bold leading-tight min-[375px]:text-4xl sm:text-5xl">
               Let's Build Something <span className="text-brand">Great Together</span>
               <Sparkle />
             </h2>
@@ -56,7 +56,7 @@ export function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1} className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-band p-8 text-cream sm:p-10">
+          <Reveal delay={0.1} className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-band p-6 text-cream sm:p-10">
             <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 select-none font-display text-[12rem] font-extrabold leading-none text-cream/[0.04]">
               @
             </span>
@@ -75,14 +75,16 @@ export function Contact() {
             <div className="relative mt-10">
               <a
                 href={`mailto:${profile.email}`}
-                className="group flex items-center gap-4 rounded-2xl border border-brand/40 bg-cream/5 p-5 transition-colors hover:border-brand hover:bg-cream/10"
+                className="group flex items-center gap-4 rounded-2xl border border-brand/40 bg-cream/5 p-4 transition-colors sm:p-5 hover:border-brand hover:bg-cream/10"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-night">
                   <FaEnvelope className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs text-cream-muted">Click to email me</span>
-                  <span className="block font-display text-base font-bold text-brand [overflow-wrap:anywhere] sm:text-xl">{profile.email}</span>
+                  <span className="block font-display text-base font-bold text-brand [overflow-wrap:anywhere] sm:text-xl">
+                    {profile.email.split('@')[0]}<wbr />@{profile.email.split('@')[1]}
+                  </span>
                 </span>
               </a>
               <PillButton href={`mailto:${profile.email}`} className="mt-6">Message Me</PillButton>

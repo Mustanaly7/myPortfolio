@@ -15,9 +15,13 @@
   --animate-marquee: marquee 32s linear infinite;
   --animate-spin-slow: spin 14s linear infinite;
   --animate-float: float 4s ease-in-out infinite;
+  --animate-log: log 28s linear infinite;
 
   @keyframes marquee {
     to { transform: translateX(-50%); }
+  }
+  @keyframes log {
+    to { transform: translateY(-50%); }
   }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -96,7 +100,15 @@
   mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 100%);
 }
 
+/* Hero stage: terminal recedes into the background at the top. */
+@utility stage-fade {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 88%, transparent 100%);
+}
+@utility log-fade {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 75%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-spin-slow, .animate-float { animation: none !important; }
+  .animate-marquee, .animate-spin-slow, .animate-float, .animate-log { animation: none !important; }
 }

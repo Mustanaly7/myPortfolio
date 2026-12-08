@@ -34,15 +34,19 @@ export function PillButton({
 }) {
   const v = variants[variant]
   const external = /^https?:/.test(href)
-  const sizes = size === 'lg' ? 'text-lg pl-7 pr-2 py-2 gap-4' : 'text-sm pl-5 pr-1.5 py-1.5 gap-3'
-  const circle = size === 'lg' ? 'h-10 w-10' : 'h-8 w-8'
+  const sizes = {
+    md: 'text-sm pl-5 pr-1.5 py-1.5 gap-3',
+    lg: 'text-lg pl-7 pr-2 py-2 gap-4',
+    responsive: 'text-base pl-6 pr-1.5 py-1.5 gap-3 sm:text-lg sm:pl-7 sm:pr-2 sm:py-2 sm:gap-4',
+  }[size]
+  const circle = { md: 'h-8 w-8', lg: 'h-10 w-10', responsive: 'h-9 w-9 sm:h-10 sm:w-10' }[size]
 
   return (
     <a
       href={href}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...rest}
-      className={`group inline-flex items-center rounded-full border-2 font-semibold transition-all duration-300 ${sizes} ${v.pill} ${arrow ? '' : (size === 'lg' ? 'pr-7' : 'pr-5')} ${className}`}
+      className={`group inline-flex items-center rounded-full border-2 font-semibold transition-all duration-300 ${sizes} ${v.pill} ${arrow ? '' : (size === 'md' ? 'pr-5' : 'pr-7')} ${className}`}
     >
       <span className={arrow ? '' : 'py-1.5'}>{children}</span>
       {arrow && (
