@@ -110,7 +110,7 @@ export function Hero() {
                 href="#contact"
                 className="rounded-full border-2 border-night bg-cream px-7 py-3 text-lg font-semibold text-night transition-colors hover:bg-night hover:text-cream"
               >
-                Hire Me
+                Let's Build
               </a>
             </motion.div>
           </div>

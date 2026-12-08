@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaFacebookF } from 'react-icons/fa6'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 
 export const profile = {
   firstName: 'Mustansir',
@@ -17,8 +17,6 @@ export const profile = {
   socials: [
     { name: 'GitHub', url: 'https://github.com/Mustanaly7', icon: FaGithub },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/mustansir-ali-rana-3086aa32a/', icon: FaLinkedinIn },
-    { name: 'X (Twitter)', url: 'https://x.com/mustanaly7', icon: FaXTwitter },
-    { name: 'Facebook', url: 'https://www.facebook.com/Mustansir.Aly/', icon: FaFacebookF },
   ],
 
   bio: [

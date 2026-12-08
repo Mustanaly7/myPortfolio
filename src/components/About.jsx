@@ -74,9 +74,6 @@ export function About() {
 
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <PillButton href={profile.github} variant="outlineDark">GitHub Profile</PillButton>
-              <span className="font-script text-5xl leading-none text-cream" aria-hidden="true">
-                {profile.firstName}
-              </span>
             </div>
           </Reveal>
         </div>
