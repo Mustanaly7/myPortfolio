@@ -85,7 +85,7 @@ export function Contact() {
                   <span className="block font-display text-base font-bold text-brand [overflow-wrap:anywhere] sm:text-xl">{profile.email}</span>
                 </span>
               </a>
-              <PillButton href={`mailto:${profile.email}`} className="mt-6">Say Hello</PillButton>
+              <PillButton href={`mailto:${profile.email}`} className="mt-6">Message Me</PillButton>
             </div>
           </Reveal>
         </div>

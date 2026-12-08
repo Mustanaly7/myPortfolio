@@ -67,7 +67,7 @@ export function Navbar({ theme, onToggleTheme }) {
               href="#contact"
               className="hidden rounded-full bg-cream px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-brand sm:inline-block"
             >
-              Let's Talk
+              Let's Connect
             </a>
             <button
               type="button"
@@ -103,7 +103,7 @@ export function Navbar({ theme, onToggleTheme }) {
                 ))}
                 <li className="sm:hidden">
                   <a href="#contact" onClick={() => setOpen(false)} className="mt-1 block rounded-full bg-brand px-4 py-3 text-center font-semibold text-night">
-                    Let's Talk
+                    Let's Connect
                   </a>
                 </li>
               </ul>
