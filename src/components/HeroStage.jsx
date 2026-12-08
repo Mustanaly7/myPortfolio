@@ -17,13 +17,6 @@ const logLines = [
   ['iterate', `monitoring ${featuredProjects.length} live systems · feedback loop open`],
 ]
 
-// Floating metric cards: position per breakpoint and parallax depth.
-const cardLayout = [
-  { pos: 'left-0 top-[4%] xl:-left-[14%] xl:top-[6%]', depth: 26, float: 5.5 },
-  { pos: 'right-0 top-[34%] xl:-right-[8%] xl:top-[2%]', depth: 40, float: 6.5 },
-  { pos: 'left-[4%] bottom-[8%] hidden sm:block xl:left-[-2%] xl:bottom-[10%]', depth: 18, float: 7.5 },
-]
-
 function usePointerParallax() {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -42,35 +35,6 @@ function usePointerParallax() {
   }, [reduce, x, y])
 
   return { sx, sy }
-}
-
-function MetricCard({ project, layout, sx, sy, index }) {
-  const x = useTransform(sx, (v) => v * layout.depth)
-  const y = useTransform(sy, (v) => v * layout.depth)
-  return (
-    <motion.div style={{ x, y }} className={`absolute z-20 ${layout.pos}`}>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.85, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: [0, -8, 0] }}
-        transition={{
-          opacity: { duration: 0.6, delay: 0.8 + index * 0.2 },
-          scale: { duration: 0.6, delay: 0.8 + index * 0.2 },
-          y: { duration: layout.float, repeat: Infinity, ease: 'easeInOut', delay: 1.4 + index * 0.2 },
-        }}
-        className="w-[158px] rounded-2xl min-[375px]:w-[166px] border border-line bg-card/90 px-3.5 py-3 shadow-[0_18px_40px_rgba(28,21,16,0.18)] backdrop-blur-md sm:w-[178px]"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-[10px] font-semibold text-muted min-[375px]:text-[11px] sm:text-xs">{project.title.split(' ').slice(0, 2).join(' ')}</span>
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
-          </span>
-        </div>
-        <p className="mt-1 font-display text-2xl font-extrabold leading-none text-ink sm:text-[1.7rem]">{project.metric.value}</p>
-        <p className="mt-1 text-[10px] uppercase tracking-wide text-muted sm:text-[11px]">{project.metric.label}</p>
-      </motion.div>
-    </motion.div>
-  )
 }
 
 function PipelineSteps() {
@@ -98,7 +62,7 @@ function PipelineSteps() {
 }
 
 // Hero background scene: a terminal tilted back into the page, streaming the
-// deploy log, with live metric cards floating in front of it.
+// deploy log; it tilts gently with the pointer on desktop.
 export function HeroStage() {
   const { sx, sy } = usePointerParallax()
   const rotateY = useTransform(sx, (v) => v * 6)
@@ -144,9 +108,6 @@ export function HeroStage() {
         </motion.div>
       </motion.div>
 
-      {featuredProjects.map((p, i) => (
-        <MetricCard key={p.title} project={p} layout={cardLayout[i % cardLayout.length]} sx={sx} sy={sy} index={i} />
-      ))}
     </div>
   )
 }
