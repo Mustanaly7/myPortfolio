@@ -46,7 +46,7 @@ function FeaturedProjectCard({ project, index }) {
             <span key={t} className="rounded-md bg-brand px-2.5 py-1 text-xs font-semibold text-night">{t}</span>
           ))}
         </div>
-        <h3 className="mt-4 text-3xl font-bold text-cream">{project.title}</h3>
+        <h3 className="mt-4 text-2xl font-bold text-cream sm:text-3xl">{project.title}</h3>
         {project.problem && (
           <p className="mt-3 text-sm leading-relaxed text-cream/90">
             <span className="mr-2 text-xs font-bold uppercase tracking-[0.14em] text-brand">Problem</span>
@@ -111,12 +111,12 @@ function ProjectCard({ project, index }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="border-y-[3px] border-brand bg-band py-24 text-cream md:py-28">
+    <section id="projects" className="border-y-[3px] border-brand bg-band py-16 text-cream sm:py-24 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
+        <Reveal className="mb-10 flex flex-wrap sm:mb-14 items-end justify-between gap-6">
           <div>
             <SectionLabel onDark>Deployments</SectionLabel>
-            <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
+            <h2 className="mt-4 text-[2rem] font-bold leading-tight min-[375px]:text-4xl sm:text-5xl">
               Systems I've Taken
               <Sparkle className="text-cream" />
               <br />
@@ -132,7 +132,7 @@ export function Projects() {
           ))}
         </div>
 
-        <Reveal className="mb-8 mt-20 flex items-center gap-4">
+        <Reveal className="mb-8 mt-14 flex sm:mt-20 items-center gap-4">
           <h3 className="text-2xl font-bold">More Builds</h3>
           <span className="h-px flex-1 bg-cream/10" aria-hidden="true" />
         </Reveal>

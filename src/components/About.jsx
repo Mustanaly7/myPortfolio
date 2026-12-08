@@ -45,16 +45,16 @@ function PhotoCollage() {
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden border-t-[3px] border-brand bg-band py-24 text-cream md:py-28">
+    <section id="about" className="relative overflow-hidden border-t-[3px] border-brand bg-band py-16 text-cream sm:py-24 md:py-28">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid items-center gap-10 lg:gap-16 lg:grid-cols-[1fr_1.1fr]">
           <Reveal>
             <PhotoCollage />
           </Reveal>
 
           <Reveal delay={0.1}>
             <SectionLabel onDark>About Me</SectionLabel>
-            <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
+            <h2 className="mt-4 text-[2rem] font-bold leading-tight min-[375px]:text-4xl sm:text-5xl">
               Who is <span className="text-brand">{profile.firstName}</span>?<Sparkle className="text-cream" />
             </h2>
             <div className="mt-6 space-y-4 text-cream-muted">
@@ -79,7 +79,7 @@ export function About() {
         </div>
 
         {/* Stats */}
-        <ul className="mt-20 grid gap-8 border-t border-cream/10 pt-12 sm:grid-cols-3">
+        <ul className="mt-14 grid gap-8 border-t border-cream/10 pt-10 sm:mt-20 sm:grid-cols-3 sm:pt-12">
           {profile.stats.map((s, i) => (
             <Reveal as="li" key={s.label} delay={i * 0.1} className="flex items-center gap-5 sm:justify-center">
               <span className="relative flex items-center" aria-hidden="true">
