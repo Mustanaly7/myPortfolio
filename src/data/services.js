@@ -1,32 +1,34 @@
+// The Forward Deployed Engineer workflow, step by step: each step lists the
+// skills I bring to it.
 export const services = [
   {
-    title: 'Machine Learning',
-    chips: ['Classification & Regression', 'Model Comparison', 'Feature Engineering', 'Explainability (SHAP)'],
+    title: 'Discover & Scope',
+    chips: ['Stakeholder Interviews', 'Problem Framing', 'Data Audit', 'Success Metrics'],
     description:
-      'End-to-end supervised learning pipelines — from cleaning data to comparing models like Random Forest, SVM and neural networks, and explaining their predictions.',
+      'Start with the people who have the problem. Understand the workflow, find out what data actually exists, and agree on what "working" means before writing any model code.',
   },
   {
-    title: 'Deep Learning & Computer Vision',
-    chips: ['CNNs', 'Transfer Learning', 'ResNet / MobileNet', 'Grad-CAM'],
+    title: 'Prototype Fast',
+    chips: ['Baselines First', 'TF-IDF / Logistic Regression', 'Model Comparison', 'Quick Demos'],
     description:
-      'Image classification models in PyTorch using fine-tuned pretrained networks, with visual explanations that show what the model actually looks at.',
+      'Get a simple, honest baseline in front of users quickly, then compare stronger approaches (Random Forest, SVM, neural networks) against it so every bit of extra complexity has earned its place.',
   },
   {
-    title: 'NLP & Transformers',
-    chips: ['Text Classification', 'DistilBERT', 'Hugging Face', 'TF-IDF Baselines'],
+    title: 'Build the AI System',
+    chips: ['PyTorch', 'CNNs & Transfer Learning', 'DistilBERT / Hugging Face', 'SHAP & Grad-CAM'],
     description:
-      'Natural language pipelines that start from strong classical baselines and move up to fine-tuned transformer models for real-world, imbalanced text data.',
+      'Production-grade ML, deep learning and NLP: fine-tuned pretrained networks, class-imbalance handling, and explainability so the people relying on the model can trust what it does.',
   },
   {
-    title: 'Web Development',
-    chips: ['React', 'Responsive UI', 'API Dashboards', 'Vercel Deployment'],
+    title: 'Integrate & Deploy',
+    chips: ['React Frontends', 'APIs & Dashboards', 'Streamlit', 'Vercel', 'Android (Capacitor)'],
     description:
-      'Modern, responsive web apps and interactive dashboards — and deployed demos that turn ML models into tools people can try.',
+      "Wrap the model in a product people can use: web apps, live dashboards, mobile apps. Then ship it to where it's needed, not leave it sitting in a notebook.",
   },
   {
-    title: 'Android Apps',
-    chips: ['React Native', 'Capacitor', 'Android Studio'],
+    title: 'Measure & Iterate',
+    chips: ['Accuracy / F1 Tracking', 'Error Analysis', 'User Feedback', 'Fast Iteration'],
     description:
-      'Cross-platform Android apps built from web technologies, with native features like scheduled notifications.',
+      'Watch how it performs in the real world, find where it breaks, and close the loop with users. Being deployed is where the work starts.',
   },
 ]

@@ -4,6 +4,8 @@
 export const featuredProjects = [
   {
     title: 'Pneumonia Detection',
+    problem:
+      "Reading chest X-rays takes specialist time, and an AI that can't show its reasoning won't be trusted by clinicians.",
     description:
       'A CNN for binary classification of normal vs. pneumonia-infected lungs on Kaggle Chest X-Ray images. Uses transfer learning with fine-tuned ResNet-18 and MobileNetV2, plus Grad-CAM heatmaps to verify the model focuses on symptomatic lung regions.',
     image: '/projects/pneumonia.png',
@@ -14,6 +16,8 @@ export const featuredProjects = [
   },
   {
     title: 'Toxic Comment Classification',
+    problem:
+      'Online communities need to flag toxic content at scale, but real-world data is heavily imbalanced and full of nuance.',
     description:
       'An NLP pipeline that detects toxic text on the Jigsaw Toxic Comment dataset, comparing TF-IDF baselines (Naive Bayes / Logistic Regression) against a fine-tuned DistilBERT transformer, with class weighting for imbalanced data.',
     image: '/projects/toxic-comment.png',
@@ -24,6 +28,8 @@ export const featuredProjects = [
   },
   {
     title: 'Heart Disease Prediction',
+    problem:
+      'Early cardiovascular risk screening needs predictions that are accurate and explainable to the people acting on them.',
     description:
       'A supervised ML pipeline for cardiovascular disease prediction on the UCI Heart Disease dataset, comparing Logistic Regression, Random Forest, SVM and a custom PyTorch neural network, with SHAP for model interpretability.',
     image: '/projects/heart-disease.png',

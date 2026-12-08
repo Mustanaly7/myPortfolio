@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { FaLungs, FaCommentDots, FaHeartPulse, FaQuoteLeft } from 'react-icons/fa6'
 import { profile } from '../data/profile'
+import { DeployConsole } from './DeployConsole'
 import { HireBadge } from './HireBadge'
 import { Marquee } from './Marquee'
 import { PillButton } from './ui/PillButton'
@@ -11,31 +12,6 @@ const fadeUp = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
 })
-
-function Portrait() {
-  const { src, cutout } = profile.portrait
-  if (cutout) {
-    return (
-      <img
-        src={src}
-        alt={profile.fullName}
-        className="relative h-[380px] w-auto object-contain object-bottom sm:h-[460px]"
-        fetchPriority="high"
-      />
-    )
-  }
-  return (
-    <div className="relative h-[360px] w-[290px] overflow-hidden rounded-t-full border-[6px] border-b-0 border-brand bg-brand sm:h-[440px] sm:w-[340px]">
-      <img
-        src={src}
-        alt={profile.fullName}
-        className="h-full w-full object-cover object-[50%_30%]"
-        fetchPriority="high"
-      />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/60 to-transparent" />
-    </div>
-  )
-}
 
 export function Hero() {
   const chipStyles = ['bg-night text-cream dark:bg-band-card', 'bg-brand text-night']
@@ -106,14 +82,14 @@ export function Hero() {
                 ))}
               </div>
               <p className="font-display text-xl font-bold">
-                <span className="text-brand">3 ML Models</span> Deployed
+                <span className="text-brand">3 AI Systems</span> in Production
               </p>
-              <p className="text-sm text-muted">Live on Streamlit · up to 88.2% accuracy</p>
+              <p className="text-sm text-muted">Scoped, built & shipped end-to-end</p>
             </div>
           </motion.div>
 
-          {/* Centre: portrait */}
-          <div className="relative order-3 flex justify-center lg:order-2">
+          {/* Centre: deployment console */}
+          <div className="relative order-3 flex flex-col items-center gap-8 pb-10 lg:order-2">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 select-none font-display text-[20rem] font-extrabold leading-[0.8] text-ink/[0.05] sm:text-[28rem]"
@@ -126,10 +102,10 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
-              <Portrait />
+              <DeployConsole />
             </motion.div>
-            <motion.div {...fadeUp(0.55)} className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 gap-3 whitespace-nowrap">
-              <PillButton href="#projects" size="lg">Projects</PillButton>
+            <motion.div {...fadeUp(0.55)} className="relative z-10 flex gap-3 whitespace-nowrap">
+              <PillButton href="#projects" size="lg">Deployments</PillButton>
               <a
                 href="#contact"
                 className="rounded-full border-2 border-night bg-cream px-7 py-3 text-lg font-semibold text-night transition-colors hover:bg-night hover:text-cream"

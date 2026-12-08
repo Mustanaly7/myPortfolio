@@ -10,7 +10,7 @@ export function Footer() {
           <div>
             <Logo name={profile.firstName} />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream-muted">
-              Computer Science student & Machine Learning engineer building intelligent models — and the web and Android products that put them to use.
+              Forward Deployed Engineer in training and CS student: scoping real problems and shipping the ML systems, web apps and Android products that solve them.
             </p>
             <ul className="mt-6 flex gap-2.5">
               {profile.socials.map(({ name, url, icon: Icon }) => (
@@ -41,7 +41,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-brand">Featured Projects</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-brand">Live Deployments</p>
             <ul className="space-y-2.5 text-sm">
               {featuredProjects.map((p) => (
                 <li key={p.title}>
