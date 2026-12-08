@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Mrs Saint Delafield", cursive;
+
+  --color-brand: #F9A31B;
+  --color-brand-600: #E88F00;
+  --color-cream: #F4F1EA;
+  --color-cream-muted: #B9AEA1;
+  --color-night: #1C1510;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Theme-aware colours: light = the reference design, dark = deeper warm tones. */
+:root {
+  --c-base: #F4F1EA;
+  --c-card: #FFFFFF;
+  --c-ink: #1C1510;
+  --c-muted: #6B6259;
+  --c-line: rgba(28, 21, 16, 0.10);
+  --c-band: #1C1510;
+  --c-band-card: #271E17;
+}
+.dark {
+  --c-base: #14100C;
+  --c-card: #211913;
+  --c-ink: #F4F1EA;
+  --c-muted: #A99F93;
+  --c-line: rgba(244, 241, 234, 0.10);
+  --c-band: #211913;
+  --c-band-card: #2C2219;
+}
+
+@theme inline {
+  --color-canvas: var(--c-base);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-band: var(--c-band);
+  --color-band-card: var(--c-band-card);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    background-color: var(--c-base);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* Angular "tab" shape used by the services rows (from the reference). */
+@utility notch {
+  clip-path: polygon(0 18px, 22% 18px, calc(22% + 18px) 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+/* Faint grid behind the hero. */
+@utility hero-grid {
+  background-image:
+    linear-gradient(var(--c-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 30%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-spin-slow, .animate-float { animation: none !important; }
+}
