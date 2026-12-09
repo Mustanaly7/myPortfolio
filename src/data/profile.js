@@ -31,11 +31,6 @@ export const profile = {
     { value: '3+', label: 'Years Coding' },
   ],
 
-  heroChips: [
-    ['Problem Scoping', 'Prototyping'],
-    ['ML / NLP / Vision'],
-    ['Full-Stack', 'Deployment'],
-  ],
   aboutTags: ['PyTorch', 'Scikit-learn', 'Hugging Face', 'SHAP', 'Grad-CAM'],
   marquee: ['Forward Deployed Engineering', 'Problem Discovery', 'Rapid Prototyping', 'ML in Production', 'NLP & Computer Vision', 'Full-Stack Delivery'],
 }
@@ -49,5 +44,3 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Steps shown in the hero console's pipeline.
-export const fdePipeline = ['Discover', 'Build', 'Deploy', 'Iterate']
