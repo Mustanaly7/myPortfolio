@@ -37,9 +37,9 @@ export function PillButton({
   const sizes = {
     md: 'text-sm pl-5 pr-1.5 py-1.5 gap-3',
     lg: 'text-lg pl-7 pr-2 py-2 gap-4',
-    responsive: 'text-base pl-6 pr-1.5 py-1.5 gap-3 sm:text-lg sm:pl-7 sm:pr-2 sm:py-2 sm:gap-4',
+    responsive: 'text-sm pl-4 pr-1 py-1 gap-2 min-[375px]:text-base min-[375px]:pl-6 min-[375px]:pr-1.5 min-[375px]:py-1.5 min-[375px]:gap-3 sm:text-lg sm:pl-7 sm:pr-2 sm:py-2 sm:gap-4',
   }[size]
-  const circle = { md: 'h-8 w-8', lg: 'h-10 w-10', responsive: 'h-9 w-9 sm:h-10 sm:w-10' }[size]
+  const circle = { md: 'h-8 w-8', lg: 'h-10 w-10', responsive: 'h-8 w-8 min-[375px]:h-9 min-[375px]:w-9 sm:h-10 sm:w-10' }[size]
 
   return (
     <a

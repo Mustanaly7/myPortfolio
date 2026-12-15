@@ -114,11 +114,11 @@ export function Hero() {
               {profile.tagline}
             </motion.p>
 
-            <motion.div {...fadeUp(0.26)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div {...fadeUp(0.26)} className="mt-8 flex flex-nowrap items-center gap-2 min-[375px]:gap-3">
               <PillButton href="#projects" size="responsive">Deployments</PillButton>
               <a
                 href="#contact"
-                className="rounded-full border-2 border-ink px-6 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas sm:px-7 sm:py-3 sm:text-lg"
+                className="whitespace-nowrap rounded-full border-2 border-ink px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-canvas min-[375px]:px-6 min-[375px]:py-2.5 min-[375px]:text-base sm:px-7 sm:py-3 sm:text-lg"
               >
                 Let's Build
               </a>
