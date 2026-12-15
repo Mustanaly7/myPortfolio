@@ -54,12 +54,12 @@ function ShippedList() {
               href={p.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 py-4 transition-colors hover:text-brand"
+              className="group flex items-center gap-3 py-4 sm:gap-4 transition-colors hover:text-brand"
             >
               <span className="w-6 shrink-0 font-display text-sm font-bold text-muted">0{i + 1}</span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-lg font-bold">{p.title}</span>
-                <span className="block truncate text-xs text-muted">{p.tags.join(' · ')}</span>
+                <span className="block font-display text-lg font-bold leading-tight sm:truncate">{p.title}</span>
+                <span className="mt-0.5 block text-xs text-muted sm:truncate">{p.tags.join(' · ')}</span>
               </span>
               <span className="text-right">
                 <span className="block font-display text-xl font-bold text-brand">{p.metric.value}</span>
@@ -86,7 +86,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-6xl px-5">
         <div className="grid gap-12 pb-12 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-16">
           {/* Left: introduction */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <motion.div
               {...fadeUp(0)}
               className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 text-xs font-medium whitespace-nowrap shadow-sm sm:text-sm"
@@ -131,7 +131,7 @@ export function Hero() {
           </div>
 
           {/* Right: philosophy + live systems */}
-          <motion.div {...fadeUp(0.3)} className="relative lg:col-span-5">
+          <motion.div {...fadeUp(0.3)} className="relative min-w-0 lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
