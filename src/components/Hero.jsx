@@ -36,7 +36,7 @@ function Socials() {
   )
 }
 
-// The three live systems, as a compact list linking to each demo.
+// The main projects, as a compact list linking to each demo.
 function ShippedList() {
   return (
     <div>
@@ -146,7 +146,7 @@ export function Hero() {
               <p className="font-display text-2xl font-semibold leading-snug">{profile.quote}</p>
             </blockquote>
 
-            <ShippedList />
+            {featuredProjects.length > 0 && <ShippedList />}
           </motion.div>
         </div>
 

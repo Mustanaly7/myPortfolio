@@ -89,6 +89,12 @@ function ProjectCard({ project, index }) {
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-xl font-bold text-cream">{project.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-cream-muted">{project.description}</p>
+        {project.metric && (
+          <p className="mt-4 flex items-baseline gap-2 border-l-4 border-brand pl-3">
+            <span className="font-display text-2xl font-extrabold leading-none text-brand">{project.metric.value}</span>
+            <span className="text-xs text-cream/80">{project.metric.label}</span>
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <a
             href={link.href}
@@ -126,16 +132,20 @@ export function Projects() {
           <PillButton href={profile.github} variant="outlineDark">More on GitHub</PillButton>
         </Reveal>
 
-        <div className="space-y-8">
-          {featuredProjects.map((p, i) => (
-            <FeaturedProjectCard key={p.title} project={p} index={i} />
-          ))}
-        </div>
+        {featuredProjects.length > 0 && (
+          <>
+            <div className="space-y-8">
+              {featuredProjects.map((p, i) => (
+                <FeaturedProjectCard key={p.title} project={p} index={i} />
+              ))}
+            </div>
 
-        <Reveal className="mb-8 mt-14 flex sm:mt-20 items-center gap-4">
-          <h3 className="text-2xl font-bold">More Builds</h3>
-          <span className="h-px flex-1 bg-cream/10" aria-hidden="true" />
-        </Reveal>
+            <Reveal className="mb-8 mt-14 flex sm:mt-20 items-center gap-4">
+              <h3 className="text-2xl font-bold">More Builds</h3>
+              <span className="h-px flex-1 bg-cream/10" aria-hidden="true" />
+            </Reveal>
+          </>
+        )}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {otherProjects.map((p, i) => (
             <ProjectCard key={p.title} project={p} index={i} />

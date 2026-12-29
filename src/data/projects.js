@@ -1,7 +1,11 @@
 // Add a GitHub link to any project with `repo: 'https://github.com/...'`
 // and a "Code" button appears automatically.
 
-export const featuredProjects = [
+// Main projects: large cards, plus the list in the hero. Both stay hidden while this is empty.
+// Each needs: title, problem, description, image, tags, metric: { value, label }, demo, repo
+export const featuredProjects = []
+
+export const otherProjects = [
   {
     title: 'Pneumonia Detection',
     problem:
@@ -11,7 +15,7 @@ export const featuredProjects = [
     image: '/projects/pneumonia.png',
     tags: ['PyTorch', 'MobileNetV2', 'Streamlit'],
     metric: { value: '88.0%', label: 'Test accuracy' },
-    demo: 'https://pneumonia-detection-mustan.streamlit.app/',
+    link: { href: 'https://pneumonia-detection-mustan.streamlit.app/', label: 'Live Demo' },
     repo: 'https://github.com/Mustanaly7/pneumonia-detection',
   },
   {
@@ -23,7 +27,7 @@ export const featuredProjects = [
     image: '/projects/toxic-comment.png',
     tags: ['DistilBERT', 'Hugging Face', 'Streamlit'],
     metric: { value: '85.1%', label: 'F1-score (toxic)' },
-    demo: 'https://toxic-comment-classification-mustan.streamlit.app/',
+    link: { href: 'https://toxic-comment-classification-mustan.streamlit.app/', label: 'Live Demo' },
     repo: 'https://github.com/Mustanaly7/toxic-comment-classification',
   },
   {
@@ -35,12 +39,9 @@ export const featuredProjects = [
     image: '/projects/heart-disease.png',
     tags: ['PyTorch', 'SHAP', 'Streamlit'],
     metric: { value: '80.0%', label: 'Test accuracy' },
-    demo: 'https://heart-disease-prediction-with-ml7.streamlit.app/',
+    link: { href: 'https://heart-disease-prediction-with-ml7.streamlit.app/', label: 'Live Demo' },
     repo: 'https://github.com/Mustanaly7/heart-disease-prediction',
   },
-]
-
-export const otherProjects = [
   {
     title: 'Deforestation Tracker',
     description:

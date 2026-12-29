@@ -1,6 +1,12 @@
-import { featuredProjects } from '../data/projects'
+import { featuredProjects, otherProjects } from '../data/projects'
 import { navLinks, profile } from '../data/profile'
 import { Logo } from './Logo'
+
+// Main projects first, topped up with other live demos.
+const liveDeployments = [
+  ...featuredProjects.map((p) => ({ title: p.title, href: p.demo })),
+  ...otherProjects.filter((p) => !p.link.download).map((p) => ({ title: p.title, href: p.link.href })),
+].slice(0, 3)
 
 export function Footer() {
   return (
@@ -43,9 +49,9 @@ export function Footer() {
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-brand">Live Deployments</p>
             <ul className="space-y-2.5 text-sm">
-              {featuredProjects.map((p) => (
+              {liveDeployments.map((p) => (
                 <li key={p.title}>
-                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-cream-muted transition-colors hover:text-brand">
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-cream-muted transition-colors hover:text-brand">
                     {p.title}
                   </a>
                 </li>
