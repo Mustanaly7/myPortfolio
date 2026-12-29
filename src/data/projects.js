@@ -17,14 +17,14 @@ export const featuredProjects = [
   {
     title: 'Toxic Comment Classification',
     problem:
-      'Online communities need to flag toxic content at scale, but real-world data is heavily imbalanced and full of nuance.',
+      'Online communities need to flag toxic comments at scale, but only about 1 in 10 is toxic, so a model can look accurate while catching nothing.',
     description:
-      'An NLP pipeline that detects toxic text on the Jigsaw Toxic Comment dataset, comparing TF-IDF baselines (Naive Bayes / Logistic Regression) against a fine-tuned DistilBERT transformer, with class weighting for imbalanced data.',
+      'A Streamlit app that scores how likely a comment is to be toxic, using DistilBERT fine-tuned on Wikipedia comments from the Jigsaw dataset, with weighted loss and leakage-safe data splits. On 22,549 held-out comments it caught 83.0% of toxic ones with 87.2% precision, beating a TF-IDF + logistic regression baseline (F1 0.851 vs. 0.786).',
     image: '/projects/toxic-comment.png',
-    tags: ['NLP', 'DistilBERT', 'Hugging Face'],
-    metric: { value: '87.6%', label: 'Weighted F1-score' },
+    tags: ['DistilBERT', 'Hugging Face', 'Streamlit'],
+    metric: { value: '85.1%', label: 'F1-score (toxic)' },
     demo: 'https://toxic-comment-classification-mustan.streamlit.app/',
-    repo: null,
+    repo: 'https://github.com/Mustanaly7/toxic-comment-classification',
   },
   {
     title: 'Heart Disease Prediction',
