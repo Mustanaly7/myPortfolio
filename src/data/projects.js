@@ -5,14 +5,14 @@ export const featuredProjects = [
   {
     title: 'Pneumonia Detection',
     problem:
-      "Reading chest X-rays takes specialist time, and an AI that can't show its reasoning won't be trusted by clinicians.",
+      'Reading chest X-rays takes specialist time, and a screening model is only useful if it rarely misses a real pneumonia case.',
     description:
-      'A CNN for binary classification of normal vs. pneumonia-infected lungs on Kaggle Chest X-Ray images. Uses transfer learning with fine-tuned ResNet-18 and MobileNetV2, plus Grad-CAM heatmaps to verify the model focuses on symptomatic lung regions.',
+      'A Streamlit web app that classifies chest X-rays as normal or pneumonia using a MobileNetV2 fine-tuned in PyTorch, with a patient-level validation split and weighted loss for class imbalance. On 624 held-out X-rays it caught 389 of 390 pneumonia cases (99.7% recall), at the cost of false alarms on about 1 in 3 healthy patients.',
     image: '/projects/pneumonia.png',
-    tags: ['PyTorch', 'CNN', 'Grad-CAM'],
-    metric: { value: '88.2%', label: 'Test accuracy' },
+    tags: ['PyTorch', 'MobileNetV2', 'Streamlit'],
+    metric: { value: '88.0%', label: 'Test accuracy' },
     demo: 'https://pneumonia-detection-mustan.streamlit.app/',
-    repo: null,
+    repo: 'https://github.com/Mustanaly7/pneumonia-detection',
   },
   {
     title: 'Toxic Comment Classification',

@@ -21,7 +21,7 @@ export const profile = {
 
   bio: [
     "Hey there, I'm Mustansir — a Computer Science student currently in Forward Deployed Engineer (FDE) training, learning to work the way FDEs do: sit close to the problem, scope it with the people who have it, and own the solution from first prototype to production.",
-    'Recently that has meant training neural networks for cardiovascular disease prediction with explainable AI (SHAP), fine-tuning DistilBERT for NLP, and building CNNs with transfer learning and Grad-CAM for medical imaging — backed by a full-stack foundation that takes models beyond notebooks and into deployed products people can actually use.',
+    'Recently that has meant training neural networks for cardiovascular disease prediction with explainable AI (SHAP), fine-tuning DistilBERT for NLP, and building CNNs with transfer learning for medical imaging — backed by a full-stack foundation that takes models beyond notebooks and into deployed products people can actually use.',
   ],
   certifications: ['Forward Deployed Engineer Training (in progress)', 'Meta Front-End Developer Specialization', 'Python Crash Course'],
 
@@ -31,7 +31,7 @@ export const profile = {
     { value: '3+', label: 'Years Coding' },
   ],
 
-  aboutTags: ['PyTorch', 'Scikit-learn', 'Hugging Face', 'SHAP', 'Grad-CAM'],
+  aboutTags: ['PyTorch', 'Scikit-learn', 'Hugging Face', 'SHAP'],
   marquee: ['Forward Deployed Engineering', 'Problem Discovery', 'Rapid Prototyping', 'ML in Production', 'NLP & Computer Vision', 'Full-Stack Delivery'],
 }
 

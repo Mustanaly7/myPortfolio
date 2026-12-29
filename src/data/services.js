@@ -15,7 +15,7 @@ export const services = [
   },
   {
     title: 'Build the AI System',
-    chips: ['PyTorch', 'CNNs & Transfer Learning', 'DistilBERT / Hugging Face', 'SHAP & Grad-CAM'],
+    chips: ['PyTorch', 'CNNs & Transfer Learning', 'DistilBERT / Hugging Face', 'SHAP'],
     description:
       'Production-grade ML, deep learning and NLP: fine-tuned pretrained networks, class-imbalance handling, and explainability so the people relying on the model can trust what it does.',
   },
