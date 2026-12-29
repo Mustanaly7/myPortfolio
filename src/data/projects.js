@@ -29,14 +29,14 @@ export const featuredProjects = [
   {
     title: 'Heart Disease Prediction',
     problem:
-      'Early cardiovascular risk screening needs predictions that are accurate and explainable to the people acting on them.',
+      'Heart disease risk depends on many clinical measurements at once, and a prediction is only useful if people can see what drives it and how far to trust it.',
     description:
-      'A supervised ML pipeline for cardiovascular disease prediction on the UCI Heart Disease dataset, comparing Logistic Regression, Random Forest, SVM and a custom PyTorch neural network, with SHAP for model interpretability.',
+      'A Streamlit app that estimates heart disease risk from 13 clinical measurements, using a PyTorch neural network trained on the UCI Cleveland dataset, with SHAP to show which features it relies on. On 60 held-out patients it reached 0.847 ROC-AUC and caught 21 of 28 with heart disease, performing about the same as logistic regression, random forest and SVM baselines.',
     image: '/projects/heart-disease.png',
-    tags: ['Python', 'PyTorch', 'SHAP'],
-    metric: { value: '85.4%', label: 'Accuracy' },
+    tags: ['PyTorch', 'SHAP', 'Streamlit'],
+    metric: { value: '80.0%', label: 'Test accuracy' },
     demo: 'https://heart-disease-prediction-with-ml7.streamlit.app/',
-    repo: null,
+    repo: 'https://github.com/Mustanaly7/heart-disease-prediction',
   },
 ]
 
