@@ -1,46 +1,51 @@
-// Add a GitHub link to any project with `repo: 'https://github.com/...'`
-// and a "Code" button appears automatically.
+// Keep each description short enough to fit 3 lines on a card (about 105 characters).
 
 // Main projects: large cards, plus the list in the hero. Both stay hidden while this is empty.
-// Each needs: title, problem, description, image, tags, metric: { value, label }, demo, repo
+// Each needs: title, problem, description, image, tags, metric: { value, label }, demo
 export const featuredProjects = []
 
 export const otherProjects = [
+  {
+    title: 'OZREN Store',
+    description:
+      'A shoe store with cart, checkout and admin dashboard. My first full-stack project in my FDE training.',
+    image: '/projects/ozren-store.png',
+    imageClass: 'object-left',
+    tags: ['FastAPI', 'PostgreSQL', 'Redux'],
+    link: { href: 'https://ozrenstore.vercel.app/', label: 'Live Demo' },
+  },
   {
     title: 'Pneumonia Detection',
     problem:
       'Reading chest X-rays takes specialist time, and a screening model is only useful if it rarely misses a real pneumonia case.',
     description:
-      'A Streamlit web app that classifies chest X-rays as normal or pneumonia using a MobileNetV2 fine-tuned in PyTorch, with a patient-level validation split and weighted loss for class imbalance. On 624 held-out X-rays it caught 389 of 390 pneumonia cases (99.7% recall), at the cost of false alarms on about 1 in 3 healthy patients.',
+      'Classifies chest X-rays with a fine-tuned MobileNetV2, catching 389 of 390 pneumonia cases in testing.',
     image: '/projects/pneumonia.png',
     tags: ['PyTorch', 'MobileNetV2', 'Streamlit'],
     metric: { value: '88.0%', label: 'Test accuracy' },
     link: { href: 'https://pneumonia-detection-mustan.streamlit.app/', label: 'Live Demo' },
-    repo: 'https://github.com/Mustanaly7/pneumonia-detection',
   },
   {
     title: 'Toxic Comment Classification',
     problem:
       'Online communities need to flag toxic comments at scale, but only about 1 in 10 is toxic, so a model can look accurate while catching nothing.',
     description:
-      'A Streamlit app that scores how likely a comment is to be toxic, using DistilBERT fine-tuned on Wikipedia comments from the Jigsaw dataset, with weighted loss and leakage-safe data splits. On 22,549 held-out comments it caught 83.0% of toxic ones with 87.2% precision, beating a TF-IDF + logistic regression baseline (F1 0.851 vs. 0.786).',
+      'Flags toxic comments with a fine-tuned DistilBERT, catching 83% of them at 87% precision in testing.',
     image: '/projects/toxic-comment.png',
     tags: ['DistilBERT', 'Hugging Face', 'Streamlit'],
     metric: { value: '85.1%', label: 'F1-score (toxic)' },
     link: { href: 'https://toxic-comment-classification-mustan.streamlit.app/', label: 'Live Demo' },
-    repo: 'https://github.com/Mustanaly7/toxic-comment-classification',
   },
   {
     title: 'Heart Disease Prediction',
     problem:
       'Heart disease risk depends on many clinical measurements at once, and a prediction is only useful if people can see what drives it and how far to trust it.',
     description:
-      'A Streamlit app that estimates heart disease risk from 13 clinical measurements, using a PyTorch neural network trained on the UCI Cleveland dataset, with SHAP to show which features it relies on. On 60 held-out patients it reached 0.847 ROC-AUC and caught 21 of 28 with heart disease, performing about the same as logistic regression, random forest and SVM baselines.',
+      'Estimates heart disease risk from 13 clinical measurements, with SHAP showing what drives the model.',
     image: '/projects/heart-disease.png',
     tags: ['PyTorch', 'SHAP', 'Streamlit'],
     metric: { value: '80.0%', label: 'Test accuracy' },
     link: { href: 'https://heart-disease-prediction-with-ml7.streamlit.app/', label: 'Live Demo' },
-    repo: 'https://github.com/Mustanaly7/heart-disease-prediction',
   },
   {
     title: 'Deforestation Tracker',
@@ -49,7 +54,6 @@ export const otherProjects = [
     image: '/projects/deforestation.jpg',
     tags: ['React', 'Satellite API'],
     link: { href: 'https://planet-pulse-eight.vercel.app/', label: 'Live Demo' },
-    repo: null,
   },
   {
     title: 'Daily Carbon Footprint',
@@ -58,7 +62,6 @@ export const otherProjects = [
     image: '/projects/carbon-footprint.jpg',
     tags: ['React', 'Interactive'],
     link: { href: 'https://daily-carbon.vercel.app/', label: 'Live Demo' },
-    repo: null,
   },
   {
     title: 'Go Ahead',
@@ -67,7 +70,6 @@ export const otherProjects = [
     image: '/projects/go-ahead.png',
     tags: ['Android', 'Capacitor'],
     link: { href: '/files/GoAhead.apk', label: 'Download APK', download: 'GoAhead.apk' },
-    repo: null,
   },
   {
     title: 'Vehicle Rental System',
@@ -76,7 +78,6 @@ export const otherProjects = [
     image: '/projects/vehicle-rental.png',
     tags: ['Full Stack'],
     link: { href: 'https://vehicle-rental-system-flame-two.vercel.app/', label: 'Live Demo' },
-    repo: null,
   },
   {
     title: 'Amazon Clone',
@@ -85,6 +86,5 @@ export const otherProjects = [
     image: '/projects/amazon-clone.png',
     tags: ['HTML', 'CSS', 'JS'],
     link: { href: 'https://first-clone-pied-sigma.vercel.app/', label: 'Live Demo' },
-    repo: null,
   },
 ]

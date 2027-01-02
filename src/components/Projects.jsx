@@ -1,24 +1,10 @@
-import { FaArrowUpRightFromSquare, FaCode, FaDownload } from 'react-icons/fa6'
+import { FaArrowUpRightFromSquare, FaDownload } from 'react-icons/fa6'
 import { featuredProjects, otherProjects } from '../data/projects'
 import { profile } from '../data/profile'
 import { PillButton } from './ui/PillButton'
 import { Reveal } from './ui/Reveal'
 import { SectionLabel } from './ui/SectionLabel'
 import { Sparkle } from './ui/Sparkle'
-
-function CodeButton({ repo }) {
-  if (!repo) return null
-  return (
-    <a
-      href={repo}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 rounded-full border-2 border-cream/25 px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:border-brand hover:text-brand"
-    >
-      <FaCode className="h-4 w-4" aria-hidden="true" /> Code
-    </a>
-  )
-}
 
 function FeaturedProjectCard({ project, index }) {
   const flip = index % 2 === 1
@@ -65,7 +51,6 @@ function FeaturedProjectCard({ project, index }) {
 
         <div className="mt-7 flex flex-wrap gap-3">
           <PillButton href={project.demo} icon={FaArrowUpRightFromSquare}>Live Demo</PillButton>
-          <CodeButton repo={project.repo} />
         </div>
       </div>
     </Reveal>
@@ -79,7 +64,7 @@ function ProjectCard({ project, index }) {
   return (
     <Reveal as="article" delay={(index % 3) * 0.08} className="group flex flex-col overflow-hidden rounded-2xl border border-cream/10 bg-band-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/40">
       <div className="relative aspect-video overflow-hidden bg-night">
-        <img src={project.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={project.image} alt="" loading="lazy" className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${project.imageClass ?? ''}`} />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {project.tags.map((t) => (
             <span key={t} className="rounded-md bg-night/85 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand backdrop-blur">{t}</span>
@@ -104,11 +89,6 @@ function ProjectCard({ project, index }) {
           >
             <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" /> {link.label}
           </a>
-          {project.repo && (
-            <a href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-cream/80 hover:text-brand">
-              <FaCode className="h-3.5 w-3.5" aria-hidden="true" /> Code
-            </a>
-          )}
         </div>
       </div>
     </Reveal>
